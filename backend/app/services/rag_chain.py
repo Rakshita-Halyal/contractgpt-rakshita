@@ -53,7 +53,10 @@ def answer_question(document_id: str, question: str):
     from app.services.llm import get_llm
 
     llm = get_llm()
-    context = "\n\n".join(chunk.page_content for chunk in chunks)
+    context = "\n\n".join(
+        f"[Page {chunk.metadata.get('page_label')}]\n{chunk.page_content}"
+        for chunk in chunks
+    )
 
     prompt = f"""You are ContractGPT, an AI legal contract assistant.
 
@@ -68,6 +71,7 @@ Rules:
 • Use markdown formatting.
 • Prefer bullet points for lists.
 • Explain legal language in plain English.
+• After each point, mention its page like (Page 2). Use only the page labels given in the contract.
 
 Finish every answer with:
 
