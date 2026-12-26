@@ -1,60 +1,29 @@
-\# ContractGPT: AI Legal Contract Assistant
-
-
+# ContractGPT: AI Legal Contract Assistant
 
 Upload a contract PDF and ask questions about it in simple English, with page numbers.
 
+## Features
+- Chat with your contract, with page references
+- Contract summary and risk score
+- Contract comparison and clause explanation
 
-
-\## Features
-
-\- Chat with your contract, with page references
-
-\- Contract summary and risk score
-
-\- Contract comparison and clause explanation
-
-
-
-\## Tech Stack
-
+## Tech Stack
 React, FastAPI, LangChain, ChromaDB, Gemini embeddings, Groq (gpt-oss-120b)
 
-
-
-\## Run Locally
-
+## Run Locally
 Backend (Python 3.12):
 
+    cd backend
+    pip install -r requirements.txt
+    uvicorn app.main:app --reload
 
-
-&#x20;   cd backend
-
-&#x20;   pip install -r requirements.txt
-
-&#x20;   uvicorn app.main:app --reload
-
-
-
-Create `backend/.env` with GOOGLE\_API\_KEY, GROQ\_API\_KEY and APP\_ACCESS\_CODE.
-
-
+Create `backend/.env` with GOOGLE_API_KEY, GROQ_API_KEY and APP_ACCESS_CODE.
 
 Frontend (in a second terminal):
 
+    cd frontend
+    npm install
+    npm run dev
 
-
-&#x20;   cd frontend
-
-&#x20;   npm install
-
-&#x20;   npm run dev
-
-
-
-Create `frontend/.env` with VITE\_APP\_ACCESS\_CODE (same as APP\_ACCESS\_CODE).
-
-
-
-
+Create `frontend/.env` with VITE_APP_ACCESS_CODE (same as APP_ACCESS_CODE).
 
