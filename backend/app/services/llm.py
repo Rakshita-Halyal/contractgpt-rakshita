@@ -12,7 +12,7 @@ def get_llm(temperature: float = 0.2):
         raise ValueError("GROQ_API_KEY is missing from the .env file.")
 
     return ChatGroq(
-        model="llama-3.3-70b-versatile",
+        model="openai/gpt-oss-120b",
         api_key=groq_api_key,
         temperature=temperature,
     )
